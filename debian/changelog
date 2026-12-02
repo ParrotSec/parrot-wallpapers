@@ -1,3 +1,13 @@
+parrot-wallpapers (7.0.3) echo; urgency=medium
+
+  * Add cyberdelia, cyberpunk R and neon city wallpapers.
+  * Describe new wallpapers with readable names in the Plasma metadata.
+  * Install Plasma wallpaper packages directly in /usr/share/wallpapers.
+  * Generate Plasma 6 metadata in the format used by the stock Plasma
+    wallpapers.
+
+ -- Lorenzo "Palinuro" Faletra <palinuro@parrotsec.org>  Wed, 02 Dec 2026 10:25:47 +0100
+
 parrot-wallpapers (7.0.2) echo; urgency=medium
 
   * Add new parrot cyberpunk wallpaper.

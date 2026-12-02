@@ -18,6 +18,14 @@ for wp in backgrounds/*.jpg; do
         *)        pkg="parrot-$name" ;;
     esac
 
+    # user-visible label, for wallpapers whose file name is not readable
+    case "$name" in
+        cyberdelia) label="Cyberdelia" ;;
+        cybrpunkr)  label="Cyberpunk R" ;;
+        neon-city)  label="Neon City" ;;
+        *)          label="$name" ;;
+    esac
+
     res=$(identify -format '%wx%h' "$wp" | cut -d+ -f1)
 
     pkgdir="$outdir/$pkg"
@@ -27,16 +35,17 @@ for wp in backgrounds/*.jpg; do
     # Plasma 5 metadata
     cat > "$pkgdir/metadata.desktop" <<EOF
 [Desktop Entry]
-Name=$name
+Name=$label
 X-KDE-PlasmaImageWallpaper-Algorithm=adaptive
 EOF
 
-    # Plasma 6 metadata
+    # Plasma 6 metadata, same shape as the wallpapers shipped by Plasma itself:
+    # a plain image package listed by the org.kde.image plugin, identified by Id.
     cat > "$pkgdir/metadata.json" <<EOF
 {
-  "KPackageStructure": "Wallpaper",
   "KPlugin": {
-    "Name": "$name",
+    "Id": "$pkg",
+    "Name": "$label",
     "License": "GPL-3+",
     "Authors": [
       { "Name": "Parrot Dev Team", "Email": "team@parrotsec.org" }

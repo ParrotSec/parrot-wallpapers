@@ -12,4 +12,6 @@ override_dh_auto_clean:
 
 override_dh_install:
 	dh_install
-	dh_install debian/wallpapers.d usr/share/wallpapers
+	# Plasma expects one wallpaper package per subdirectory of /usr/share/wallpapers
+	install -d debian/parrot-wallpapers/usr/share/wallpapers
+	cp -a debian/wallpapers.d/. debian/parrot-wallpapers/usr/share/wallpapers/
